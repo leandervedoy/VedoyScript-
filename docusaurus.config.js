@@ -17,12 +17,13 @@ const config={
    {to:'/reference',label:'Reference',position:'left'},
    {to:'/search',label:'Search',position:'left'},
    {to:'/performance',label:'Performance',position:'left'},
+   {to:'/updates',label:'Updates',position:'left'},
    {href:'https://github.com/leandervedoy/VedoyScript-',label:'GitHub',position:'right'}]},
   colorMode:{defaultMode:'dark',disableSwitch:false,respectPrefersColorScheme:true},
   prism:{additionalLanguages:['bash','json','javascript','typescript','python']},
   footer:{style:'dark',links:[
    {title:'Learn',items:[{label:'Getting started',to:'/docs/getting-started'},{label:'Syntax',to:'/docs/syntax'},{label:'API and JSON',to:'/docs/api-json'},{label:'Learn',to:'/learn'},{label:'Examples',to:'/examples'}]},
-   {title:'Engineering',items:[{label:'Capabilities',to:'/docs/capabilities'},{label:'Architecture',to:'/docs/architecture'},{label:'Performance',to:'/performance'},{label:'Search',to:'/search'}]},
+   {title:'Engineering',items:[{label:'Capabilities',to:'/docs/capabilities'},{label:'Architecture',to:'/docs/architecture'},{label:'Performance',to:'/performance'},{label:'Search',to:'/search'},{label:'Updates',to:'/updates'}]},
    {title:'Ecosystem',items:[{label:'Forge',href:'https://github.com/leandervedoy/vedoy-dev-studio/pull/3'},{label:'Polyglot',href:'https://github.com/leandervedoy/vedoy-dev-studio/pull/6'}]}
   ],copyright:'© 2026 Vedoy · Experimental language beta'}
  }
