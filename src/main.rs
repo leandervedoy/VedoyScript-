@@ -28,10 +28,7 @@ fn signature(line: &str) -> Result<(&str, Vec<&str>), &'static str> {
     Ok((name, params))
 }
 
-fn expression(s: &str) -> bool {
-    !s.is_empty()
-        && !s.contains(['\n', '\r', ';', '{', '}'])
-}
+mod expression;
 
 fn compile(source: &str) -> Result<String, String> {
     let mut js = String::from("// Experimental VedoyScript output\n");
@@ -65,14 +62,14 @@ fn compile(source: &str) -> Result<String, String> {
             if let Some(body) = line.strip_prefix("Let ").and_then(|s| s.strip_suffix('.')) {
                 let (name, value) = body.split_once(" = ")
                     .ok_or_else(|| format!("Line {}: invalid Let", index + 1))?;
-                if !binding(name) || !expression(value) || !locals.insert(name) {
+                if !binding(name) || locals.contains(name) {
                     return Err(format!("Line {}: invalid assignment", index + 1));
                 }
+                let value = expression::emit(value, &locals).map_err(|e| format!("Line {}: {e}", index + 1))?;
+                locals.insert(name);
                 js.push_str(&format!("  const {name} = {value};\n"));
             } else if let Some(value) = line.strip_prefix("Return ").and_then(|s| s.strip_suffix('.')) {
-                if !expression(value) {
-                    return Err(format!("Line {}: invalid return", index + 1));
-                }
+                let value = expression::emit(value, &locals).map_err(|e| format!("Line {}: {e}", index + 1))?;
                 js.push_str(&format!("  return {value};\n"));
             } else {
                 return Err(format!("Line {}: unsupported statement", index + 1));
@@ -135,6 +132,25 @@ mod tests {
             }
         }
     }
+    #[test]
+    fn expression_lifecycle_simulation() {
+        for profile in 0..100 {
+            for month in 1..=12 {
+                let n = (profile * 13 + month * 7) % 100;
+                let old = format!("Function F(x):\n    Let n = x + {n}.\n    Return n.");
+                assert!(compile(&old).unwrap().contains(&format!("const n = x + {n};")));
+                let upgrade = format!("Function F(x):\n    Let n = (x+{n})*2.\n    Return n-1.");
+                assert!(compile(&upgrade).unwrap().contains("return n - 1;"));
+                let bad = ["globalThis", "x.foo", "x()", "x=3", "x/*a*/", "(x+1"][(profile + month) % 6];
+                assert!(compile(&format!("Function F(x):\n    Return {bad}.")).is_err());
+                let depth = (profile + month) % 64 + 1;
+                let load = format!("Function F(x):\n    Return {}x{}.", "(".repeat(depth), ")".repeat(depth));
+                assert!(compile(&load).is_ok());
+            }
+        }
+        assert!(compile("Function F():\n    Let x = x.").is_err());
+    }
+
     #[test]
     fn rejects_bad_indentation() {
         assert!(compile("Function Hello():\n  Return 1.").is_err());
