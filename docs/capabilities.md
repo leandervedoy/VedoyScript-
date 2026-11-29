@@ -4,21 +4,20 @@ sidebar_position: 9
 ---
 # Capability matrix
 
-| Area | Current state |
-| --- | --- |
-| Simple page markup | Beta |
-| Sections, rows and columns | Beta |
-| Static structured data | Beta |
-| Basic button clicks | Beta |
-| HTML output | Beta |
-| React/Vue output examples | Beta; integration work needed |
-| Functions, loops and conditionals | Planned |
-| Typed state and async operations | Planned |
-| Browser GET/POST to existing /api/ routes | Experimental in Polyglot PR #8 (HTML only) |
-| Backend API routes, database, authentication | Planned |
-| Optional TypeScript interop | Planned |
-| Python/JS local module bridge | Experimental in Forge Polyglot PR #6 |
-| Rust/WASM native toolchain | Planned |
-| Mobile/game-engine integration | Exploratory |
+The standalone Rust compiler on main is an experimental JavaScript emitter, not a production runtime. Forge UI examples belong to a separate experimental toolchain.
 
-The status labels are deliberately conservative.
+| Area | Status |
+| --- | --- |
+| Zero-argument functions, Let and Return | Implemented in standalone prototype |
+| Positional parameters and duplicate binding validation | Draft PR #3; tests not yet verified |
+| Full expression parser, AST, types, control flow, modules, errors, async | Planned |
+| Arrays, objects, standard library, classes and interfaces | Planned for standalone compiler |
+| HTML, CSS, UI interactions | Separate Forge experiments; not standalone support |
+| HTTP, GraphQL, SQL, authentication | Planned |
+| Package manager, debugger, editor tooling | Planned |
+| Native AOT, LLVM/Cranelift, WASM, SIMD | Planned |
+| Shopify adapter | Planned; no production integration |
+
+[Compiler source](https://github.com/leandervedoy/VedoyScript-/blob/main/src/main.rs) · [Development updates](/updates)
+
+No benchmark or passing-test claim is implied by a draft implementation.
