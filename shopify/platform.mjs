@@ -15,7 +15,10 @@ export function polyglotSource(language, source) {
   if (typeof source !== 'string') throw new Error('Expected source string');
   if (language === 'js') return source;
   if (language === 'ts') return stripTypeScriptTypes(source, {mode:'strip'});
-  if (language === 'json') return 'export default ' + JSON.stringify(JSON.parse(source)) + ';\n';
+  if (language === 'json') {
+    JSON.parse(source);
+    return 'export default JSON.parse(' + JSON.stringify(source) + ');\n';
+  }
   throw new Error('Unsupported Polygnot target: ' + language);
 }
 export function forgeView(view) {
