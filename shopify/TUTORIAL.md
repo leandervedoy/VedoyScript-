@@ -42,6 +42,11 @@ node ../vedoyscript/shopify/vedoy.mjs deploy
 ```
 The bridge requests a Shopify app version without release. Review and release it explicitly in Shopify, and submit a public app for review. This is not backend hosting or App Store approval.
 
+## Platform adapters
+Optional trusted source files in the app's vedoy directory: interop.js, interop.ts (erasable TypeScript only), and interop.json. Running build generates matching modules in app/generated. Node 22.16 or newer is required for the experimental TypeScript stripping API. The generated platform.server.mjs exposes requireShop(authenticate, request, expectedShop), forgeView(view), and pricingUrl(shop, handle). Use the official Shopify authentication library; take the shop identity from its verified session, never from user input. The Forge adapter validates text data only; render with safe framework text bindings. The pricing link does not verify paid entitlements or create plans. Configure Shopify App Pricing in the Partner Dashboard and implement verified entitlement checks before gating paid features.
+
+Run bridge checks from the VedoyScript repository with cargo test and node --test shopify/*.test.mjs. GitHub Actions also runs these commands. Do not release an untested production app.
+
 ## Status and limits
 The bridge module has two locally passing unit tests using sample compiler output. Cargo and Shopify CLI were unavailable in the authoring environment; real compiler execution, CLI flags, full application build, store installation, billing, privacy compliance, Shield integration, native Forge runtime and Polygnot multi-language compilation are not verified or implemented by this bridge. No live deployment. The existing Vedoy-Labely repository lacks the standard app configuration on its main branch; migrate it deliberately rather than overwriting it.
 
